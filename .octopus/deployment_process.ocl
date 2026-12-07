@@ -1,0 +1,17 @@
+step "create-a-docker-network" {
+    name = "Create a Docker Network"
+    properties = {
+        Octopus.Action.TargetRoles = "hi"
+    }
+
+    action {
+        action_type = "Octopus.DockerNetwork"
+        properties = {
+            Octopus.Action.AutoRetry.MaximumCount = "3"
+            Octopus.Action.AutoRetry.MinimumBackoff = "4"
+            Octopus.Action.Docker.NetworkType = "bridge"
+            Octopus.Action.ExecutionTimeout.Minutes = "2"
+        }
+        worker_pool_variable = ""
+    }
+}
